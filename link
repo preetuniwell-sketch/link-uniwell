@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Uniwell Impex | Official Link Hub</title>
+  <meta name="description" content="All important links from Uniwell Impex — one place for website, catalog, and social media." />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#f59e0b;--muted:#94a3b8}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#061026 0%, #081627 100%);color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+    .wrap{width:100%;max-width:520px}
+    .card{background:rgba(255,255,255,0.02);border-radius:16px;padding:26px;text-align:center;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    img.logo{width:84px;height:84px;border-radius:12px;object-fit:cover;border:2px solid rgba(255,255,255,0.06)}
+    h1{margin:12px 0 4px;font-size:22px;font-weight:700}
+    p.tag{margin:0 0 18px;color:var(--muted);font-size:13px}
+    .links{display:flex;flex-direction:column;gap:12px}
+    .link{display:block;text-decoration:none;padding:12px 14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);font-weight:600;color:#fff;transition:background .3s}
+    .link:hover{background:rgba(255,255,255,0.06)}
+    .link small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:4px}
+    .actions{display:flex;gap:8px;justify-content:center;margin-top:16px}
+    .btn{padding:10px 12px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-weight:600;cursor:pointer}
+    .copy-msg{color:var(--accent);font-size:13px;margin-top:10px}
+    footer{margin-top:18px;color:var(--muted);font-size:12px}
+    .qr{margin-top:12px}
+    @media(min-width:640px){.card{padding:32px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <img class="logo" src="logo.png" alt="Uniwell Impex logo" onerror="this.style.display='none'" />
+      <h1>Uniwell Impex</h1>
+      <p class="tag">Manufacturer & Exporter — Tractor Linkage Parts</p>
+
+      <div class="links" id="links">
+        <a class="link" href="https://www.uniwellimpex.in/" target="_blank" rel="noopener noreferrer">🌐 Official Website<small>www.uniwellimpex.in</small></a>
+        <a class="link" href="https://uniwellimpex.myshopify.com/" target="_blank" rel="noopener noreferrer">🛒 Shopify Store<small>uniwellimpex.myshopify.com</small></a>
+        <a class="link" href="https://drive.google.com/drive/home" target="_blank" rel="noopener noreferrer">📘 Product Catalog<small>Google Drive</small></a>
+        <a class="link" href="https://www.instagram.com/uniwellimpexpvtltd/" target="_blank" rel="noopener noreferrer">📸 Instagram<small>@uniwellimpexpvtltd</small></a>
+        <a class="link" href="https://www.facebook.com/profile.php?id=61563337642668" target="_blank" rel="noopener noreferrer">📘 Facebook<small>Official Page</small></a>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="copyBtn">Copy page link</button>
+        <button class="btn" id="editBtn">Edit links (for you)</button>
+      </div>
+      <div id="msg" class="copy-msg" aria-live="polite"></div>
+
+      <div class="qr" id="qrContainer"></div>
+
+      <footer>
+        Tip: Add this page link to your Instagram or Facebook bio. Use the QR option for posters or business cards.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const msg = document.getElementById('msg');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        msg.textContent = '✅ Page link copied to clipboard!';
+        setTimeout(() => msg.textContent = '', 3000);
+      } catch (e) {
+        msg.textContent = '❌ Could not copy automatically. Copy manually from the address bar.';
+      }
+    });
+
+    const editBtn = document.getElementById('editBtn');
+    editBtn.addEventListener('click', () => {
+      const list = document.getElementById('links');
+      const newHtml = prompt('Paste new HTML for your links (example: <a href="https://example.com" class="link">Example<small>example.com</small></a>)');
+      if(newHtml){ list.innerHTML = newHtml; }
+    });
+
+    function showQR(){
+      const url = encodeURIComponent(window.location.href);
+      const qrUrl = 'https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=' + url + '&choe=UTF-8';
+      const img = document.createElement('img');
+      img.src = qrUrl;
+      img.alt = 'QR code for this page';
+      img.width = 180;
+      img.height = 180;
+      const c = document.getElementById('qrContainer');
+      c.innerHTML = '<p style="color:var(--muted);font-size:13px;margin-bottom:8px">Scan to open this page</p>';
+      c.appendChild(img);
+    }
+
+    if(location.search.includes('qr=1')) showQR();
+  </script>
+</body>
+</html>
